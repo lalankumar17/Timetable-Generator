@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: timetable-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        sync: false # MongoDB Atlas connection string (include /timetabledb database name)
+      - key: GOOGLE_SCRIPT_URL
+        sync: false # Google Apps Script Web App URL used by EmailService for password-reset OTP emails
